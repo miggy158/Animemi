@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+}
+
+
+input {
+  display: none;
+}
+
+
+.slider {
+  display: flex;
+  width: 300vw;
+  height: 100vh;
+  transition: transform 0.8s ease;
+}
+
+
+.slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  color: #fff;
+  overflow: hidden;
+}
+
+
+.slide video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.7) 0%,
+    rgba(0,0,0,0.4) 25%,
+    rgba(0,0,0,0.15) 45%,
+    rgba(0,0,0,0) 65%
+  );
+  z-index: 1;
+}
+
+
+.name {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #242124, #5A4FCF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 3;
+}
+
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 45%;
+  padding: 240px 60px;
+  color: #f7f3f3;
+}
+
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.poster {
+  width: 90px;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.content h2 {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.content p {
+  margin-top: 30px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+
+.controls {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  gap: 30px;
+  z-index: 3;
+}
+
+.arrow {
+  font-size: 50px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.arrow:hover {
+  opacity: 1;
+}
+
+
+#slide1:checked ~ .slider {
+  transform: translateX(0);
+}
+#slide2:checked ~ .slider {
+  transform: translateX(-100vw);
+}
+#slide3:checked ~ .slider {
+  transform: translateX(-200vw);
+}
